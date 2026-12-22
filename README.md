@@ -25,6 +25,23 @@ installation, reload NetworkManager to apply changes to its dnsmasq configuratio
 this briefly interrupts DNS resolution. The rules also affect DNS lookups on the
 host, not just hotspot clients.
 
+## WiFi Tweaks
+
+`wifi-tweaks.conf` installs `/etc/NetworkManager/conf.d/wifi-tweaks.conf` to
+improve WiFi reliability on Raspberry Pi by disabling WiFi power saving
+(`wifi.powersave = 2`) and enabling unlimited auto-connect retries
+(`autoconnect-retries-default=0`).
+
+This is installed automatically by `install.sh`. To install only the WiFi tweaks
+on an existing system:
+
+    cd /opt/emoncms/modules/network
+    sudo ./install_wifi_tweaks.sh
+
+The script reloads NetworkManager's configuration without dropping active
+connections; `wifi.powersave = 2` takes effect on the next WiFi reconnect or
+reboot.
+
 ## Licence
 
 GNU AFFERO GENERAL PUBLIC LICENSE, see emoncms repo:<br>
