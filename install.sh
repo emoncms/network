@@ -1,5 +1,6 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 ### Check if run as root ############################
 # This blocks install at modules stage
@@ -42,6 +43,9 @@ managed=false
 [device]
 wifi.scan-rand-mac-address=no
 EOF
+
+echo "-- install /etc/NetworkManager/conf.d/wifi-tweaks.conf"
+install -D -m 644 "$SCRIPT_DIR/wifi-tweaks.conf" /etc/NetworkManager/conf.d/wifi-tweaks.conf
 
 # dnsmasq captive portal settings
 filename='/etc/NetworkManager/dnsmasq.d/redirect.conf'
